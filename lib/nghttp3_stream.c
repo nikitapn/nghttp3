@@ -339,6 +339,8 @@ int nghttp3_stream_write_settings(nghttp3_stream *stream,
   nghttp3_buf *chunk;
   nghttp3_typed_buf tbuf;
   nghttp3_settings_entry ents[16];
+  const uint64_t settings_wt_enabled = 0x2c7cf000;
+  const uint64_t settings_wt_enabled_legacy = 0x2b603742;
   nghttp3_frame_settings fr = {
     .type = NGHTTP3_FRAME_SETTINGS,
     .niv = 3,
@@ -375,6 +377,22 @@ int nghttp3_stream_write_settings(nghttp3_stream *stream,
   if (local_settings->enable_connect_protocol) {
     iv[fr.niv] = (nghttp3_settings_entry){
       .id = NGHTTP3_SETTINGS_ID_ENABLE_CONNECT_PROTOCOL,
+      .value = 1,
+    };
+
+    ++fr.niv;
+  }
+
+  if (local_settings->enable_connect_protocol && local_settings->h3_datagram) {
+    iv[fr.niv] = (nghttp3_settings_entry){
+      .id = settings_wt_enabled,
+      .value = 1,
+    };
+
+    ++fr.niv;
+
+    iv[fr.niv] = (nghttp3_settings_entry){
+      .id = settings_wt_enabled_legacy,
       .value = 1,
     };
 
