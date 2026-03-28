@@ -427,6 +427,12 @@ int nghttp3_stream_write_settings(nghttp3_stream *stream,
       .value = 1,
     };
 
+    // draft-00
+    ents[fr.niv++] = (nghttp3_settings_entry){
+      .id = 0x2b603742,
+      .value = 1,
+    };
+
     /* compat for pre draft-15 */
     ents[fr.niv++] = (nghttp3_settings_entry){
       .id = NGHTTP3_SETTINGS_ID_WT_MAX_SESSIONS,
