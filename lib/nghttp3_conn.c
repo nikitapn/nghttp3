@@ -2301,7 +2301,6 @@ int nghttp3_conn_on_settings_entry_received(nghttp3_conn *conn,
 
     dest->h3_datagram = (uint8_t)ent->value;
     break;
-  case 0x2b603742:
   case NGHTTP3_SETTINGS_ID_WT_ENABLED:
     /* compat for pre draft-15 */
   case NGHTTP3_SETTINGS_ID_WT_MAX_SESSIONS:
